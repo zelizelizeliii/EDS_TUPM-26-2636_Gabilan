@@ -1,0 +1,9 @@
+machine_type,model,n_train_normal,n_test_normal,n_test_abnormal,auroc,average_precision,tpr_at_threshold,fpr_at_threshold
+fan,isolation_forest,85,36,36,0.7353,0.7614,0.5,0.1389
+fan,mahalanobis,85,36,36,0.8642,0.8356,0.7778,0.1389
+pump,isolation_forest,84,36,36,0.7006,0.7766,0.3611,0.0278
+pump,mahalanobis,84,36,36,0.7037,0.7994,0.5278,0.0833
+slider,isolation_forest,83,35,37,0.766,0.8266,0.5946,0.1143
+slider,mahalanobis,83,35,37,0.8973,0.9304,0.8649,0.1714
+valve,isolation_forest,84,36,36,0.9174,0.9437,0.8333,0.0833
+valve,mahalanobis,84,36,36,0.902,0.9379,0.8611,0.1944

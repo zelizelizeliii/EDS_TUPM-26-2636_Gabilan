@@ -1,0 +1,9 @@
+step,rows_after,items_affected,detail
+0. raw table loaded,630,630,16 feature columns
+1. standardise text labels,630,3,"trim/lower-case, map condition aliases to normal/abnormal"
+2. drop rows missing machine/label,630,0,"machine_type, machine_id or condition missing/unknown"
+3. drop duplicate clips,624,6,identical rows or repeated clip_id
+4. invalidate impossible values,624,1,"sampling_rate <= 0, rms/peak <= 0, non-finite numbers"
+5. drop rows with >30% missing features,624,0,
+6. impute missing values (median per machine_type),624,12,label-free imputation
+7. flag robust outliers (kept),624,49,|modified z| > 6 in any feature; rows are retained

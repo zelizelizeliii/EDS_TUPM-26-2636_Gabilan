@@ -1,0 +1,13 @@
+machine_type,machine_id,normal,abnormal,total,abnormal_pct,sampling_rate_hz
+fan,id_00,40,12,52,23.1,16000
+fan,id_02,41,12,53,22.6,16000
+fan,id_04,40,12,52,23.1,16000
+pump,id_00,40,12,52,23.1,16000
+pump,id_02,40,12,52,23.1,16000
+pump,id_04,40,12,52,23.1,16000
+slider,id_00,40,12,52,23.1,16000
+slider,id_02,38,13,51,25.5,16000
+slider,id_04,40,12,52,23.1,16000
+valve,id_00,40,12,52,23.1,16000
+valve,id_02,40,12,52,23.1,16000
+valve,id_04,40,12,52,23.1,16000
