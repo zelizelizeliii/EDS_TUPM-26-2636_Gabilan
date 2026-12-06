@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<h2>Create a New Account</h2>
+<p>Please fill in the details below (the first account created becomes the admin):</p>
+<form method="POST">
+{{ form.hidden_tag() }}
+<div>{{ form.email.label }}<br>{{ form.email(size=30) }}
+{% for e in form.email.errors %}<small class="error">{{ e }}</small>{% endfor %}</div>
+<div>{{ form.password.label }}<br>{{ form.password(size=30) }}
+{% for e in form.password.errors %}<small class="error">{{ e }}</small>{% endfor %}</div>
+<div>{{ form.submit(class_="btn") }}</div>
+</form>
+{% endblock %}

@@ -1,0 +1,12 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.vscode/
+.DS_Store
+.env
+# local database and user uploads
+instance/*
+!instance/.gitkeep
+static/uploads/*
+!static/uploads/.gitkeep
