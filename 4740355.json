@@ -1,0 +1,499 @@
+{
+  "access": {
+    "embargo": {
+      "active": false,
+      "reason": null
+    },
+    "files": "public",
+    "record": "public",
+    "status": "open"
+  },
+  "created": "2021-05-06T14:52:02.969365+00:00",
+  "custom_fields": {},
+  "deletion_status": {
+    "is_deleted": false,
+    "status": "P"
+  },
+  "files": {
+    "count": 10,
+    "enabled": true,
+    "entries": {
+      "dev_data_fan.zip": {
+        "access": {
+          "hidden": false
+        },
+        "checksum": "md5:2fd8c081d1adf559372763f204fd154f",
+        "ext": "zip",
+        "id": "b35a5615-e46d-47bd-a6d5-0e1c6665ad05",
+        "key": "dev_data_fan.zip",
+        "links": {
+          "container": "https://zenodo.org/api/records/4740355/files/dev_data_fan.zip/container",
+          "content": "https://zenodo.org/api/records/4740355/files/dev_data_fan.zip/content",
+          "self": "https://zenodo.org/api/records/4740355/files/dev_data_fan.zip"
+        },
+        "metadata": null,
+        "mimetype": "application/zip",
+        "size": 1072486301,
+        "storage_class": "L"
+      },
+      "dev_data_gearbox.zip": {
+        "access": {
+          "hidden": false
+        },
+        "checksum": "md5:16a22870056194a1da6ace2f1f5b42b5",
+        "ext": "zip",
+        "id": "7cadd00f-4740-47bc-bb5f-85d80689317b",
+        "key": "dev_data_gearbox.zip",
+        "links": {
+          "container": "https://zenodo.org/api/records/4740355/files/dev_data_gearbox.zip/container",
+          "content": "https://zenodo.org/api/records/4740355/files/dev_data_gearbox.zip/content",
+          "self": "https://zenodo.org/api/records/4740355/files/dev_data_gearbox.zip"
+        },
+        "metadata": null,
+        "mimetype": "application/zip",
+        "size": 1200236895,
+        "storage_class": "L"
+      },
+      "dev_data_pump.zip": {
+        "access": {
+          "hidden": false
+        },
+        "checksum": "md5:8c7090f0974336404070315a1e1445f4",
+        "ext": "zip",
+        "id": "75d091f8-d0a1-46dd-ae26-585c52e4f635",
+        "key": "dev_data_pump.zip",
+        "links": {
+          "container": "https://zenodo.org/api/records/4740355/files/dev_data_pump.zip/container",
+          "content": "https://zenodo.org/api/records/4740355/files/dev_data_pump.zip/content",
+          "self": "https://zenodo.org/api/records/4740355/files/dev_data_pump.zip"
+        },
+        "metadata": null,
+        "mimetype": "application/zip",
+        "size": 1077021452,
+        "storage_class": "L"
+      },
+      "dev_data_slider.zip": {
+        "access": {
+          "hidden": false
+        },
+        "checksum": "md5:788d8942aae1f8da4e851d16946b05ab",
+        "ext": "zip",
+        "id": "e2cb0aae-66db-4f50-bcff-f3f2723dbeec",
+        "key": "dev_data_slider.zip",
+        "links": {
+          "container": "https://zenodo.org/api/records/4740355/files/dev_data_slider.zip/container",
+          "content": "https://zenodo.org/api/records/4740355/files/dev_data_slider.zip/content",
+          "self": "https://zenodo.org/api/records/4740355/files/dev_data_slider.zip"
+        },
+        "metadata": null,
+        "mimetype": "application/zip",
+        "size": 1086886830,
+        "storage_class": "L"
+      },
+      "dev_data_valve.zip": {
+        "access": {
+          "hidden": false
+        },
+        "checksum": "md5:bc456bef6bc28decc1f9e74ca11480c3",
+        "ext": "zip",
+        "id": "2b7c6923-ec14-4461-a81b-a96cb0922393",
+        "key": "dev_data_valve.zip",
+        "links": {
+          "container": "https://zenodo.org/api/records/4740355/files/dev_data_valve.zip/container",
+          "content": "https://zenodo.org/api/records/4740355/files/dev_data_valve.zip/content",
+          "self": "https://zenodo.org/api/records/4740355/files/dev_data_valve.zip"
+        },
+        "metadata": null,
+        "mimetype": "application/zip",
+        "size": 1070937861,
+        "storage_class": "L"
+      },
+      "eval_data_fan_train.zip": {
+        "access": {
+          "hidden": false
+        },
+        "checksum": "md5:57afe982988072fa2c96faefd5516a73",
+        "ext": "zip",
+        "id": "8c82ee18-a04c-4284-88b0-7172ef380adf",
+        "key": "eval_data_fan_train.zip",
+        "links": {
+          "container": "https://zenodo.org/api/records/4740355/files/eval_data_fan_train.zip/container",
+          "content": "https://zenodo.org/api/records/4740355/files/eval_data_fan_train.zip/content",
+          "self": "https://zenodo.org/api/records/4740355/files/eval_data_fan_train.zip"
+        },
+        "metadata": null,
+        "mimetype": "application/zip",
+        "size": 759752515,
+        "storage_class": "L"
+      },
+      "eval_data_gearbox_train.zip": {
+        "access": {
+          "hidden": false
+        },
+        "checksum": "md5:a3ce10fd1d8a7ce668dd0171ddf3d21f",
+        "ext": "zip",
+        "id": "58891308-6beb-4333-9dee-99a38851329b",
+        "key": "eval_data_gearbox_train.zip",
+        "links": {
+          "container": "https://zenodo.org/api/records/4740355/files/eval_data_gearbox_train.zip/container",
+          "content": "https://zenodo.org/api/records/4740355/files/eval_data_gearbox_train.zip/content",
+          "self": "https://zenodo.org/api/records/4740355/files/eval_data_gearbox_train.zip"
+        },
+        "metadata": null,
+        "mimetype": "application/zip",
+        "size": 847594100,
+        "storage_class": "L"
+      },
+      "eval_data_pump_train.zip": {
+        "access": {
+          "hidden": false
+        },
+        "checksum": "md5:a1fad9e61ba0d1fde48aefd02aa2c1fa",
+        "ext": "zip",
+        "id": "3986ab70-bf47-4ed4-98bc-925c35efb850",
+        "key": "eval_data_pump_train.zip",
+        "links": {
+          "container": "https://zenodo.org/api/records/4740355/files/eval_data_pump_train.zip/container",
+          "content": "https://zenodo.org/api/records/4740355/files/eval_data_pump_train.zip/content",
+          "self": "https://zenodo.org/api/records/4740355/files/eval_data_pump_train.zip"
+        },
+        "metadata": null,
+        "mimetype": "application/zip",
+        "size": 762916640,
+        "storage_class": "L"
+      },
+      "eval_data_slider_train.zip": {
+        "access": {
+          "hidden": false
+        },
+        "checksum": "md5:3b1ff6887aceb50d51f901704dc63e33",
+        "ext": "zip",
+        "id": "7fe9eedd-0fb5-4499-80a2-132465202357",
+        "key": "eval_data_slider_train.zip",
+        "links": {
+          "container": "https://zenodo.org/api/records/4740355/files/eval_data_slider_train.zip/container",
+          "content": "https://zenodo.org/api/records/4740355/files/eval_data_slider_train.zip/content",
+          "self": "https://zenodo.org/api/records/4740355/files/eval_data_slider_train.zip"
+        },
+        "metadata": null,
+        "mimetype": "application/zip",
+        "size": 791961571,
+        "storage_class": "L"
+      },
+      "eval_data_valve_train.zip": {
+        "access": {
+          "hidden": false
+        },
+        "checksum": "md5:ddf7513b752946acd07c75ad8fce7dc4",
+        "ext": "zip",
+        "id": "508807b3-779b-4552-a681-1f7ba543b396",
+        "key": "eval_data_valve_train.zip",
+        "links": {
+          "container": "https://zenodo.org/api/records/4740355/files/eval_data_valve_train.zip/container",
+          "content": "https://zenodo.org/api/records/4740355/files/eval_data_valve_train.zip/content",
+          "self": "https://zenodo.org/api/records/4740355/files/eval_data_valve_train.zip"
+        },
+        "metadata": null,
+        "mimetype": "application/zip",
+        "size": 758251874,
+        "storage_class": "L"
+      }
+    },
+    "order": [],
+    "total_bytes": 9428046039
+  },
+  "id": "4740355",
+  "is_draft": false,
+  "is_published": true,
+  "links": {
+    "access": "https://zenodo.org/api/records/4740355/access",
+    "access_grants": "https://zenodo.org/api/records/4740355/access/grants",
+    "access_links": "https://zenodo.org/api/records/4740355/access/links",
+    "access_request": "https://zenodo.org/api/records/4740355/access/request",
+    "access_users": "https://zenodo.org/api/records/4740355/access/users",
+    "communities": "https://zenodo.org/api/records/4740355/communities",
+    "communities-suggestions": "https://zenodo.org/api/records/4740355/communities-suggestions",
+    "doi": "https://doi.org/10.5281/zenodo.4740355",
+    "draft": "https://zenodo.org/api/records/4740355/draft",
+    "file_modification": "https://zenodo.org/api/records/4740355/file-modification",
+    "files": "https://zenodo.org/api/records/4740355/files",
+    "latest": "https://zenodo.org/api/records/4740355/versions/latest",
+    "latest_html": "https://zenodo.org/records/4740355/latest",
+    "media_files": "https://zenodo.org/api/records/4740355/media-files",
+    "parent": "https://zenodo.org/api/records/4740100",
+    "parent_doi": "https://doi.org/10.5281/zenodo.4740100",
+    "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.4740100",
+    "parent_html": "https://zenodo.org/records/4740100",
+    "preview_html": "https://zenodo.org/records/4740355?preview=1",
+    "quota_increase": "https://zenodo.org/api/records/4740355/quota-increase",
+    "request_deletion": "https://zenodo.org/api/records/4740355/request-deletion",
+    "requests": "https://zenodo.org/api/records/4740355/requests",
+    "reserve_doi": "https://zenodo.org/api/records/4740355/draft/pids/doi",
+    "self": "https://zenodo.org/api/records/4740355",
+    "self_doi": "https://doi.org/10.5281/zenodo.4740355",
+    "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.4740355",
+    "self_html": "https://zenodo.org/records/4740355",
+    "self_iiif_manifest": "https://zenodo.org/api/iiif/record:4740355/manifest",
+    "self_iiif_sequence": "https://zenodo.org/api/iiif/record:4740355/sequence/default",
+    "versions": "https://zenodo.org/api/records/4740355/versions"
+  },
+  "media_files": {
+    "count": 0,
+    "enabled": false,
+    "entries": {},
+    "order": [],
+    "total_bytes": 0
+  },
+  "metadata": {
+    "creators": [
+      {
+        "affiliations": [
+          {
+            "name": "Hitachi, Ltd."
+          }
+        ],
+        "person_or_org": {
+          "family_name": "Ryo Tanabe",
+          "name": "Ryo Tanabe",
+          "type": "personal"
+        }
+      },
+      {
+        "affiliations": [
+          {
+            "name": "Hitachi, Ltd."
+          }
+        ],
+        "person_or_org": {
+          "family_name": "Harsh Purohit",
+          "name": "Harsh Purohit",
+          "type": "personal"
+        }
+      },
+      {
+        "affiliations": [
+          {
+            "name": "Hitachi, Ltd."
+          }
+        ],
+        "person_or_org": {
+          "family_name": "Kota Dohi",
+          "name": "Kota Dohi",
+          "type": "personal"
+        }
+      },
+      {
+        "affiliations": [
+          {
+            "name": "Hitachi, Ltd."
+          }
+        ],
+        "person_or_org": {
+          "family_name": "Takashi Endo",
+          "name": "Takashi Endo",
+          "type": "personal"
+        }
+      },
+      {
+        "affiliations": [
+          {
+            "name": "Hitachi, Ltd."
+          }
+        ],
+        "person_or_org": {
+          "family_name": "Yuki Nikaido",
+          "name": "Yuki Nikaido",
+          "type": "personal"
+        }
+      },
+      {
+        "affiliations": [
+          {
+            "name": "Hitachi, Ltd."
+          }
+        ],
+        "person_or_org": {
+          "family_name": "Toshiki Nakamura",
+          "name": "Toshiki Nakamura",
+          "type": "personal"
+        }
+      },
+      {
+        "affiliations": [
+          {
+            "name": "Hitachi, Ltd."
+          }
+        ],
+        "person_or_org": {
+          "family_name": "Yohei Kawaguchi",
+          "identifiers": [
+            {
+              "identifier": "0000-0002-2329-5441",
+              "scheme": "orcid"
+            }
+          ],
+          "name": "Yohei Kawaguchi",
+          "type": "personal"
+        }
+      }
+    ],
+    "description": "<p><strong>Description</strong></p>\n\n<p>This dataset is a sound dataset&nbsp;for malfunctioning industrial machine investigation and inspection with domain shifts due to changes in operational and environmental conditions (MIMII DUE).&nbsp;The dataset consists of normal and abnormal operating sounds of five different types of industrial machines, i.e., fans, gearboxes, pumps, slide rails, and valves.&nbsp;The data for each machine type includes six subsets called ``sections&#39;&#39;, and each section roughly corresponds to a single product. Each section consists of data from two domains, called the source domain and the target domain, with different conditions such as operating speed and environmental noise. <strong>This&nbsp;dataset is a subset of the dataset for <a href=\"http://dcase.community/challenge2021/task-unsupervised-detection-of-anomalous-sounds\">DCASE 2021 Challenge Task 2</a>, so the dataset is entirely the same as data included in the&nbsp;<a href=\"https://zenodo.org/record/4562016\">development dataset</a>&nbsp;and <a href=\"https://zenodo.org/record/4660992\">additional training dataset</a>.</strong>&nbsp;For more information, please see <a href=\"https://arxiv.org/abs/2105.02702\">this paper</a>&nbsp;and the pages of the&nbsp;<a href=\"https://zenodo.org/record/4562016\">development dataset</a>&nbsp;and the&nbsp;<a href=\"http://dcase.community/challenge2021/task-unsupervised-detection-of-anomalous-sounds\">task description</a>&nbsp;for DCASE 2021 Challenge Task 2.&nbsp;</p>\n\n<p>&nbsp;</p>\n\n<p><strong>Baseline system</strong></p>\n\n<p>Two simple baseline systems are available&nbsp;on the Github repositories&nbsp;<a href=\"https://github.com/y-kawagu/dcase2021_task2_baseline_ae\">[URL]</a>&nbsp;and <a href=\"https://github.com/y-kawagu/dcase2021_task2_baseline_mobile_net_v2\">[URL]</a>. The baseline systems provide&nbsp;a simple entry-level approach that gives a reasonable performance in the dataset. They are good starting points, especially for entry-level researchers who want to get familiar with the anomalous-sound-detection task.</p>\n\n<p>&nbsp;</p>\n\n<p><strong>Conditions of use</strong></p>\n\n<p>This dataset was made by <strong>Hitachi, Ltd.</strong>&nbsp;and is available&nbsp;under a Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0) license.</p>\n\n<p>&nbsp;</p>\n\n<p><strong>Publication</strong></p>\n\n<p>If you use this dataset, please cite&nbsp;the following paper:</p>\n\n<p>Ryo Tanabe, Harsh Purohit, Kota Dohi, Takashi Endo, Yuki Nikaido, Toshiki Nakamura, and Yohei Kawaguchi, &quot;MIMII DUE: Sound Dataset for Malfunctioning Industrial Machine Investigation and Inspection with Domain Shifts due to Changes in Operational and Environmental Conditions,&quot; arXiv preprint arXiv: 2105.02702, 2021.&nbsp;<a href=\"https://arxiv.org/abs/2105.02702\">[URL]</a></p>\n\n<p><br>\n<strong>Feedback</strong></p>\n\n<p>If there is any problem, please contact us:</p>\n\n<ul>\n\t<li>Ryo Tanabe, <a href=\"mailto:ryo.tanabe.rw.xk@hitachi.com\">ryo.tanabe.rw.xk@hitachi.com</a></li>\n\t<li>Yohei Kawaguchi, <a href=\"mailto:yohei.kawaguchi.xk@hitachi.com\">yohei.kawaguchi.xk@hitachi.com</a></li>\n</ul>\n\n<p>&nbsp;</p>",
+    "publication_date": "2021-05-05",
+    "publisher": "Zenodo",
+    "references": [
+      {
+        "reference": "Ryo Tanabe, Harsh Purohit, Kota Dohi, Takashi Endo, Yuki Nikaido, Toshiki Nakamura, and Yohei Kawaguchi, \"MIMII DUE: Sound Dataset for Malfunctioning Industrial Machine Investigation and Inspection with Domain Shifts due to Changes in Operational and Environmental Conditions,\" arXiv preprint arXiv: 2105.02702, 2021."
+      }
+    ],
+    "resource_type": {
+      "id": "dataset",
+      "title": {
+        "de": "Datensatz",
+        "en": "Dataset"
+      }
+    },
+    "rights": [
+      {
+        "description": {
+          "en": ""
+        },
+        "icon": "cc-by-nc-sa-icon",
+        "id": "cc-by-nc-sa-4.0",
+        "props": {
+          "scheme": "spdx",
+          "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode"
+        },
+        "title": {
+          "en": "Creative Commons Attribution Non Commercial Share Alike 4.0 International"
+        }
+      }
+    ],
+    "subjects": [
+      {
+        "subject": "anomaly detection"
+      },
+      {
+        "subject": "acoustic condition monitoring"
+      },
+      {
+        "subject": "sound"
+      },
+      {
+        "subject": "machine fault diagnosis"
+      },
+      {
+        "subject": "machine learning"
+      },
+      {
+        "subject": "unsupervised learning"
+      },
+      {
+        "subject": "acoustic scene classification"
+      },
+      {
+        "subject": "acoustic signal processing"
+      },
+      {
+        "subject": "DCASE"
+      },
+      {
+        "subject": "computational auditory scene analysis"
+      },
+      {
+        "subject": "audio"
+      },
+      {
+        "subject": "domain shift"
+      }
+    ],
+    "title": "MIMII DUE: Sound Dataset for Malfunctioning Industrial Machine Investigation and Inspection with Domain Shifts due to Changes in Operational and Environmental Conditions",
+    "version": "1.01"
+  },
+  "parent": {
+    "access": {
+      "owned_by": {
+        "user": "76108"
+      }
+    },
+    "communities": {
+      "default": "2d7be671-0ce3-4c1e-9ed3-cfc92571ad1a",
+      "entries": [
+        {
+          "access": {
+            "member_policy": "open",
+            "members_visibility": "public",
+            "record_submission_policy": "open",
+            "review_policy": "open",
+            "visibility": "public"
+          },
+          "children": {
+            "allow": false
+          },
+          "created": "2019-11-25T09:04:41.826171+00:00",
+          "custom_fields": {},
+          "deletion_status": {
+            "is_deleted": false,
+            "status": "P"
+          },
+          "id": "2d7be671-0ce3-4c1e-9ed3-cfc92571ad1a",
+          "links": {},
+          "metadata": {
+            "curation_policy": "",
+            "description": "Datasets related to the DCASE challenges.",
+            "page": "<p>The goal of this communty is to gather datasets related to the DCASE challenge series. More information available on <a href=\"http://dcase.community/\">DCASE website</a>.</p>\r\n",
+            "title": "Detection and Classification of Acoustic Scenes and Events"
+          },
+          "revision_id": 0,
+          "slug": "dcase",
+          "updated": "2019-11-25T09:06:23.594750+00:00"
+        }
+      ],
+      "ids": [
+        "2d7be671-0ce3-4c1e-9ed3-cfc92571ad1a"
+      ]
+    },
+    "id": "4740100",
+    "pids": {
+      "doi": {
+        "client": "datacite",
+        "identifier": "10.5281/zenodo.4740100",
+        "provider": "datacite"
+      }
+    }
+  },
+  "pids": {
+    "doi": {
+      "client": "datacite",
+      "identifier": "10.5281/zenodo.4740355",
+      "provider": "datacite"
+    },
+    "oai": {
+      "identifier": "oai:zenodo.org:4740355",
+      "provider": "oai"
+    }
+  },
+  "revision_id": 10,
+  "stats": {
+    "all_versions": {
+      "data_volume": 22803676124900.0,
+      "downloads": 23313,
+      "unique_downloads": 11169,
+      "unique_views": 9951,
+      "views": 10929
+    },
+    "this_version": {
+      "data_volume": 22798632573142.0,
+      "downloads": 23308,
+      "unique_downloads": 11165,
+      "unique_views": 9636,
+      "views": 10597
+    }
+  },
+  "status": "published",
+  "swh": {},
+  "updated": "2021-05-07T01:48:09.723153+00:00",
+  "versions": {
+    "index": 2,
+    "is_latest": true
+  }
+}
