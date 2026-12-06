@@ -23,3 +23,26 @@ form.inline div { margin: 0; }
 button, .btn { background-color: #90462C; color: #E6E4E0; border: none; padding: 8px 16px; cursor: pointer; }
 button:hover, .btn:hover { background-color: #EC7A1C; }
 .btn.small { padding: 3px 8px; font-size: 13px; }
+
+/* ---- acoustic dashboard additions ---- */
+header .tagline { margin: 2px 0 0; font-size: 14px; }
+main { max-width: 1100px; margin: 0 auto; }
+code { background: #ececec; padding: 1px 5px; border-radius: 3px; }
+.muted { color: #6b6b60; font-size: 14px; }
+.notice { background: #fff8e1; border-left: 4px solid #e0a800; padding: 8px 12px; }
+.filters, .anim-controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; margin: 12px 0; }
+.filters label, .anim-controls label { display: flex; flex-direction: column; font-size: 13px; gap: 3px; }
+select { padding: 5px; }
+.cards { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+.card { background: #fff; border: 1px solid #ddd; border-top: 4px solid #EC7A1C; padding: 10px 16px; min-width: 130px; display: flex; flex-direction: column; }
+.card .num { font-size: 24px; font-weight: 600; color: #90462C; }
+.plot, .figure img { max-width: 100%; height: auto; background: #fff; border: 1px solid #ddd; }
+.figure { margin: 24px 0; }
+.figure figcaption { font-size: 14px; color: #6b6b60; margin-top: 4px; }
+.table-wrap { overflow-x: auto; margin-bottom: 18px; }
+.data-table { border-collapse: collapse; font-size: 13px; background: #fff; }
+.data-table th { background: #44443B; color: #E6E4E0; padding: 5px 10px; text-align: left; }
+.data-table td { border-bottom: 1px solid #e3e3e3; padding: 4px 10px; }
+#anim-canvas { width: 100%; max-width: 860px; height: auto; background: #fff; border: 1px solid #ddd; }
+nav .whoami { float: none; display: inline-block; margin-left: 12px; }
+@media (max-width: 640px) { main { padding: 12px; } .cards { gap: 8px; } }

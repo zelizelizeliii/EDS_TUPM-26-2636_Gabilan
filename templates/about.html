@@ -2,5 +2,15 @@
 {% block title %}About{% endblock %}
 {% block content %}
 <h2>About This App</h2>
-<p>This Flask app demonstrates user login, database integration, role-based access, profile uploads and template rendering.</p>
+<p>This Flask app started as Activity 10 (user login, database integration, role-based access, profile uploads and template
+rendering) and now hosts the AIM-02 <em>Acoustic Anomaly Detection</em> project.</p>
+<h3>Pipeline</h3>
+<ol>
+  <li><strong>Load</strong> waveforms (WAV) or a table of acoustic features with sampling rate, machine ID and condition label.</li>
+  <li><strong>Extract</strong> clip-level features: RMS, crest factor, kurtosis, spectral centroid / bandwidth / roll-off / flatness / entropy, band energy ratios, spectral flux.</li>
+  <li><strong>Clean</strong>: standardise labels, drop duplicates, handle impossible and missing values, flag (not delete) outliers.</li>
+  <li><strong>Analyse</strong>: Mann-Whitney tests with Benjamini-Hochberg correction, Cohen's d, AUROC per feature, Isolation Forest and Mahalanobis detectors trained on normal clips only.</li>
+  <li><strong>Visualise</strong>: exported graphs and animations served only to logged-in users.</li>
+</ol>
+<p>Anyone can register; the <em>first</em> account becomes the admin. Admins manage the student list inherited from Activity 10.</p>
 {% endblock %}

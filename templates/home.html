@@ -2,7 +2,18 @@
 {% block title %}Home{% endblock %}
 {% block content %}
 <h2>Hello, I am {{ name }}!</h2>
-<p>Welcome to my Flask Activity 10 web page.</p>
 <p>Student ID: {{ student_id }}</p>
-<p>This is a simple Flask web application.</p>
+<p>This web app analyses <strong>sound measurements from industrial machines</strong> (fan, pump, slider, valve) to find which
+acoustic features separate <em>normal</em> from <em>abnormal</em> machine conditions, and tests simple anomaly detectors
+that are trained on normal sound only.</p>
+<ul>
+  <li><strong>Dashboard</strong>: filter by machine type and condition, explore feature distributions, watch an animated sound window.</li>
+  <li><strong>Graphs, Animations, Tables</strong>: the exported research outputs of the analysis pipeline.</li>
+</ul>
+{% if current_user.is_authenticated %}
+<p><a class="btn" href="{{ url_for('dashboard') }}">Open the dashboard</a></p>
+{% else %}
+<p>The dashboard and research views are private. <a href="{{ url_for('login') }}">Log in</a> or
+<a href="{{ url_for('register') }}">register</a> to continue.</p>
+{% endif %}
 {% endblock %}

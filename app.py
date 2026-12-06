@@ -1,19 +1,28 @@
-"""Activity 10: Building Web Applications with Flask.
+"""AIM-02 Acoustic Anomaly Detection: Flask web application (entry point).
 
-Features: pages with Jinja2 template inheritance, registration/login (hashed passwords),
-protected student CRUD, role-based access (Appendix E-1) and profile image upload (Appendix E-2).
-Run:  python app.py   ->  http://127.0.0.1:5000/
+Built on the Activity 10 foundation (templates, registration/login with hashed passwords, role-based
+access, profile upload, student CRUD) and extended with a protected dashboard, research views and
+protected downloads of the exported graphs, animations and tables produced by the analysis pipeline.
+
+Run:  python main.py   (once, to generate data + outputs)   then   python app.py -> http://127.0.0.1:5000/
 """
 import os
 import uuid
 from functools import wraps
 
-from flask import Flask, render_template, redirect, url_for, request, flash
+from urllib.parse import urlparse, urljoin
+
+from flask import (Flask, render_template, redirect, url_for, request, flash, abort, jsonify,
+                   send_from_directory, Response)
 from flask_login import LoginManager, login_user, login_required, logout_user, current_user
 from flask_wtf.csrf import CSRFProtect
 from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.utils import secure_filename
 
+from analysis import dashboard as dash
+from analysis import visualization as viz
+from analysis.config import (ANIM_OUT, ANIMATION_INFO, FEATURES, FEATURE_LABELS, FIGURE_INFO, OUTPUT_DIR,
+                             STATIC_OUT, TABLE_INFO, TABLE_OUT)
 from forms import RegisterForm, LoginForm, ProfileForm
 from models import db, User, Student
 
@@ -28,6 +37,8 @@ app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-only-change-me")   
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///" + os.path.join(app.instance_path, "app.db")
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 app.config["MAX_CONTENT_LENGTH"] = 2 * 1024 * 1024          # 2 MB upload limit
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+app.config["SESSION_COOKIE_HTTPONLY"] = True
 
 UPLOAD_DIR = os.path.join(app.static_folder, "uploads")
 os.makedirs(UPLOAD_DIR, exist_ok=True)
@@ -45,6 +56,15 @@ with app.app_context():
 @login_manager.user_loader
 def load_user(user_id):
     return db.session.get(User, int(user_id))
+
+
+def is_safe_next(target):
+    """Only allow redirects back to this same site (prevents open-redirect after login)."""
+    if not target:
+        return False
+    host = urlparse(request.host_url)
+    test = urlparse(urljoin(request.host_url, target))
+    return test.scheme in ("http", "https") and host.netloc == test.netloc
 
 
 def admin_required(view):
@@ -101,7 +121,8 @@ def login():
         if user and check_password_hash(user.password, form.password.data):
             login_user(user)
             flash("Logged in successfully.")
-            return redirect(url_for("students"))
+            nxt = request.args.get("next")
+            return redirect(nxt if is_safe_next(nxt) else url_for("dashboard"))
         flash("Invalid email or password.")
     return render_template("login.html", form=form)
 
@@ -168,6 +189,121 @@ def profile():
         flash("Profile updated successfully.")
         return redirect(url_for("profile"))
     return render_template("profile.html", form=form, user=current_user)
+
+
+# --- acoustic anomaly detection: dashboard and research views (login required) ------------
+OUTPUT_KINDS = {"static": {"png"}, "animations": {"gif", "mp4"}, "tables": {"csv"}}
+
+
+@app.route("/dashboard")
+@login_required
+def dashboard():
+    df = dash.get_clean_data()
+    if df is None:
+        return render_template("dashboard.html", ready=False)
+    machine_types = sorted(df["machine_type"].unique())
+    machine_type = request.args.get("machine_type", "all")
+    condition = request.args.get("condition", "all")
+    feature = request.args.get("feature", "spectral_centroid")
+    if machine_type != "all" and machine_type not in machine_types:
+        machine_type = "all"
+    if condition not in ("all", "normal", "abnormal"):
+        condition = "all"
+    if feature not in FEATURES:
+        feature = "spectral_centroid"
+    view = dash.filter_data(df, machine_type, condition)
+    sep = dash.read_table("feature_separability.csv")
+    metrics = dash.read_table("anomaly_detection_metrics.csv")
+    if sep is not None and machine_type != "all":
+        sep = sep[sep["machine_type"] == machine_type]
+    if metrics is not None and machine_type != "all":
+        metrics = metrics[metrics["machine_type"] == machine_type]
+    top_sep = None if sep is None else sep.sort_values("auroc_sep", ascending=False).head(8)
+
+    def html(table, **kw):
+        """pandas escapes cell text by default, so the result is safe to mark |safe in the template."""
+        return table.to_html(index=False, border=0, classes="data-table", float_format=lambda v: f"{v:.3f}", **kw)
+
+    summary = dash.feature_summary(view, feature)
+    return render_template(
+        "dashboard.html", ready=True, kpis=dash.kpis(view), machine_types=machine_types,
+        machine_type=machine_type, condition=condition, feature=feature, features=FEATURES,
+        feature_labels=FEATURE_LABELS,
+        summary_html=None if summary.empty else html(summary),
+        sep_html=None if top_sep is None else html(top_sep[["machine_type", "feature", "cohens_d", "auroc_sep", "q_value_bh"]]),
+        metrics_html=None if metrics is None else html(metrics),
+        synthetic="synthetic_demo" in dash.kpis(df)["data_sources"])
+
+
+@app.route("/plot/distribution.png")
+@login_required
+def plot_distribution():
+    """Feature histogram for the dashboard filters, rendered on demand."""
+    df = dash.get_clean_data()
+    if df is None:
+        abort(404)
+    feature = request.args.get("feature", "spectral_centroid")
+    machine_type = request.args.get("machine_type", "all")
+    if feature not in FEATURES or (machine_type != "all" and machine_type not in set(df["machine_type"])):
+        abort(400)
+    png = viz.fig_to_png_bytes(viz.plot_distribution(df, feature, machine_type))
+    return Response(png, mimetype="image/png", headers={"Cache-Control": "private, max-age=300"})
+
+
+@app.route("/api/window-features")
+@login_required
+def api_window_features():
+    """Window-level features of the example clips (drives the dashboard canvas animation)."""
+    t = dash.read_table("window_features.csv")
+    if t is None:
+        return jsonify({})
+    machine_type = request.args.get("machine_type", "pump")
+    t = t[t["machine_type"] == machine_type]
+    return jsonify({c: g[["time_s", "rms", "spectral_centroid", "zero_crossing_rate"]].to_dict("list")
+                    for c, g in t.groupby("condition")})
+
+
+@app.route("/research/graphs")
+@login_required
+def research_graphs():
+    files = sorted(p.name for p in STATIC_OUT.glob("*.png"))
+    graphs = [(f, *FIGURE_INFO.get(f, (f, ""))) for f in files]
+    return render_template("research_graphs.html", graphs=graphs)
+
+
+@app.route("/research/animations")
+@login_required
+def research_animations():
+    items = []
+    for key, (title, text) in ANIMATION_INFO.items():
+        mp4, gif = ANIM_OUT / f"{key}.mp4", ANIM_OUT / f"{key}.gif"
+        if mp4.exists() or gif.exists():
+            items.append({"title": title, "text": text, "mp4": mp4.name if mp4.exists() else None,
+                          "gif": gif.name if gif.exists() else None})
+    return render_template("research_animations.html", items=items)
+
+
+@app.route("/research/tables")
+@login_required
+def research_tables():
+    tables = []
+    for name, text in TABLE_INFO.items():
+        t = dash.read_table(name)
+        if t is not None:
+            shown = t.head(40)
+            html = shown.to_html(index=False, border=0, classes="data-table", float_format=lambda v: f"{v:.4g}")
+            tables.append({"name": name, "text": text, "rows": len(t), "html": html, "truncated": len(t) > 40})
+    return render_template("research_tables.html", tables=tables)
+
+
+@app.route("/outputs/<kind>/<path:filename>")
+@login_required
+def serve_output(kind, filename):
+    """Exported graphs / animations / tables are served only to logged-in users, never as public static files."""
+    allowed = OUTPUT_KINDS.get(kind)
+    if allowed is None or filename.rsplit(".", 1)[-1].lower() not in allowed:
+        abort(404)
+    return send_from_directory(OUTPUT_DIR / kind, filename)   # send_from_directory blocks path traversal
 
 
 # --- error handlers -----------------------------------------------------------

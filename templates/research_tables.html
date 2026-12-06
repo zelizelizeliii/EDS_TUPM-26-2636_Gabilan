@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Tables{% endblock %}
+{% block content %}
+<h2>Saved numerical results</h2>
+<p class="muted">CSV files in <code>outputs/tables/</code>, shown here and downloadable by logged-in users.</p>
+{% for t in tables %}
+<section>
+  <h3>{{ t.name }}</h3>
+  <p>{{ t.text }} ({{ t.rows }} rows{% if t.truncated %}, first 40 shown{% endif %}) &middot;
+     <a href="{{ url_for('serve_output', kind='tables', filename=t.name) }}">Download CSV</a></p>
+  <div class="table-wrap">{{ t.html|safe }}</div>
+</section>
+{% else %}
+<p class="flash">No tables found. Run <code>python main.py</code> first.</p>
+{% endfor %}
+{% endblock %}

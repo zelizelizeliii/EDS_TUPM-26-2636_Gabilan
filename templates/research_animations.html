@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Animations{% endblock %}
+{% block content %}
+<h2>Data animations</h2>
+<p class="muted">Exported to <code>outputs/animations/</code> and served only to logged-in users.</p>
+{% for a in items %}
+<figure class="figure">
+  <h3>{{ a.title }}</h3>
+  {% if a.mp4 %}
+  <video controls loop muted preload="metadata" width="720">
+    <source src="{{ url_for('serve_output', kind='animations', filename=a.mp4) }}" type="video/mp4">
+    {% if a.gif %}<img src="{{ url_for('serve_output', kind='animations', filename=a.gif) }}" alt="{{ a.title }}">{% endif %}
+  </video>
+  {% else %}
+  <img src="{{ url_for('serve_output', kind='animations', filename=a.gif) }}" alt="{{ a.title }}" width="720">
+  {% endif %}
+  <figcaption>{{ a.text }}
+    {% if a.gif %}<a href="{{ url_for('serve_output', kind='animations', filename=a.gif) }}">GIF</a>{% endif %}
+    {% if a.mp4 %}&middot; <a href="{{ url_for('serve_output', kind='animations', filename=a.mp4) }}">MP4</a>{% endif %}</figcaption>
+</figure>
+{% else %}
+<p class="flash">No animations found. Run <code>python main.py</code> first.</p>
+{% endfor %}
+{% endblock %}

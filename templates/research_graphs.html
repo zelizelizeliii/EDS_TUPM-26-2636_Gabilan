@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Graphs{% endblock %}
+{% block content %}
+<h2>Static graphs</h2>
+<p class="muted">Exported by the pipeline to <code>outputs/static/</code> and served only to logged-in users.</p>
+{% for fname, title, text in graphs %}
+<figure class="figure">
+  <h3>{{ title }}</h3>
+  <a href="{{ url_for('serve_output', kind='static', filename=fname) }}"><img src="{{ url_for('serve_output', kind='static', filename=fname) }}" alt="{{ title }}" loading="lazy"></a>
+  <figcaption>{{ text }}</figcaption>
+</figure>
+{% else %}
+<p class="flash">No graphs found. Run <code>python main.py</code> first.</p>
+{% endfor %}
+{% endblock %}

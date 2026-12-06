@@ -3,19 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}Home{% endblock %} | Activity 10 Flask Web App</title>
+<title>{% block title %}Home{% endblock %} | Acoustic Anomaly Detection</title>
 <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
 <header>
 <img src="{{ url_for('static', filename='images/TUP.png') }}" alt="TUP Logo">
-<h1>Activity 10 Flask Web App</h1>
+<h1>Acoustic Anomaly Detection</h1>
+<p class="tagline">AIM-02 &middot; Industrial machine sound analysis</p>
 </header>
 <nav>
 <a href="{{ url_for('home') }}">Home</a>
 <a href="{{ url_for('about') }}">About</a>
 <a href="{{ url_for('contact') }}">Contact</a>
 {% if current_user.is_authenticated %}
+<a href="{{ url_for('dashboard') }}">Dashboard</a>
+<a href="{{ url_for('research_graphs') }}">Graphs</a>
+<a href="{{ url_for('research_animations') }}">Animations</a>
+<a href="{{ url_for('research_tables') }}">Tables</a>
 <a href="{{ url_for('students') }}">Students</a>
 <a href="{{ url_for('profile') }}">Profile</a>
 <a href="{{ url_for('logout') }}">Logout</a>
@@ -35,6 +40,7 @@
 {% endwith %}
 {% block content %}{% endblock %}
 </main>
-<footer>&copy; 2026 Gabilan (TUPM-26-2636) &middot; Flask Activity</footer>
+<footer>&copy; 2026 Gabilan (TUPM-26-2636) &middot; Exploratory Data Science, AIM-02</footer>
+{% block scripts %}{% endblock %}
 </body>
 </html>
