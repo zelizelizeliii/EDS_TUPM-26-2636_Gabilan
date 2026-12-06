@@ -1,5 +1,17 @@
-Flask>=3.0
+# Web app (Activity 10 foundation).
+# Flask itself was tested at the pinned version; the three extensions below could not be installed in the
+# offline environment where this was prepared, so they use minimum versions. After your first successful run run
+# `pip freeze` and replace these lines with the exact versions on your machine.
+Flask==3.1.3
 Flask-SQLAlchemy>=3.1
 Flask-Login>=0.6.3
 Flask-WTF>=1.2
 email-validator>=2.1
+
+# Analysis pipeline (tested with Python 3.12.3)
+numpy==2.5.4
+pandas==3.0.6
+scipy==1.18.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+pillow==13.0.0.post1

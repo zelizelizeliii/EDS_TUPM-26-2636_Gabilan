@@ -1,12 +1,27 @@
+# virtual environments and caches
 venv/
 .venv/
 __pycache__/
 *.pyc
+.pytest_cache/
 .vscode/
+.idea/
 .DS_Store
+
+# secrets
 .env
-# local database and user uploads
+*.key
+
+# private account database and user uploads (Activity 10 foundation)
 instance/*
 !instance/.gitkeep
+*.db
+*.sqlite3
 static/uploads/*
 !static/uploads/.gitkeep
+
+# large third-party recordings downloaded for the real-data run (keep out of Git)
+data/external/
+data/raw/wav/
+data/raw/mimii/
+*.zip
